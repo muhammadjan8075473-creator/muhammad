@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جو الليل مع النجوم والقمر</title>
+<style>
+  /* إعدادات أساسية */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to bottom, #0d1b2a, #1b263b);
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    position: relative;
+  }
+
+  /* النجوم */
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  /* القمر */
+  .moon {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 120px;
+    height: 120px;
+    background: #f0e68c;
+    border-radius: 50%;
+    box-shadow: 0 0 30px 10px rgba(255, 255, 224, 0.5);
+    z-index: 2;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    0%, 100% {
+      box-shadow: 0 0 30px 10px rgba(255, 255, 224, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 50px 20px rgba(255, 255, 224, 0.7);
+    }
+  }
+
+  /* النص المطبوع مع حركة الكتابة */
+  .typing-container {
+    position: relative;
+    z-index: 3;
+    font-size: 2em;
+    padding: 20px;
+    text-align: center;
+  }
+
+  /* النص */
+  #typed-text {
+    font-family: 'Arial', sans-serif;
+    direction: rtl;
+    line-height: 1.5;
+  }
+</style>
+
+
+
+<!-- النجوم -->
+<div class="stars" id="stars"></div>
+
+<!-- القمر -->
+<div class="moon"></div>
+
+<!-- حاوية النص مع تأثير الكتابة -->
+<div class="typing-container">
+  <div id="typed-text"></div>
+</div>
+
+<script>
+  // إنشاء النجوم بشكل عشوائي
+  const starsContainer = document.getElementById('stars');
+  const numberOfStars = 150;
+
+  for (let i = 0; i < numberOfStars; i++) {
+    const star = document.createElement('div');
+    star.style.position = 'absolute';
+    star.style.background = 'white';
+    star.style.borderRadius = '50%';
+
+    const size = Math.random() * 2 + 0.5; // 0.5 - 2.5 بكسل
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+
+    star.style.top = `${Math.random() * 100}%`;
+    star.style.left = `${Math.random() * 100}%`;
+
+    star.style.opacity = Math.random();
+    star.animate([
+      { opacity: Math.random() },
+      { opacity: Math.random() }
+    ], {
+      duration: 2000 + Math.random() * 3000,
+      iterations: Infinity,
+      direction: 'alternate'
+    });
+
+    starsContainer.appendChild(star);
+  }
+
+  // نص باللغة العربية مع حركة كتابة
+  const text = "إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ.";
+  const typedTextDiv = document.getElementById('typed-text');
+
+  let index = 0;
+
+  function typeWriter() {
+    if (index < text.length) {
+      typedTextDiv.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeWriter, 100); // سرعة الكتابة
+    }
+  }
+
+  // بدء كتابة النص بعد تحميل الصفحة
+  window.onload = () => {
+    typeWriter();
+  };
+</script>
+
+
+<script src="./script.js"></script></body></html>
